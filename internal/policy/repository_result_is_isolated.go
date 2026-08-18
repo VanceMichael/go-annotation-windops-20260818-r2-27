@@ -9,10 +9,8 @@ func EvaluateRepositoryResultIsIsolated(ctx Context) (Result, error) {
 	if err := requireTenant(ctx, "policy.repository_isolation"); err != nil {
 		return Result{}, err
 	}
-	first := ctx.ExistingIDs
-	second := ctx.ExistingIDs
-	shared := len(first) == len(second)
-	_ = shared
+	first := cloneStrings(ctx.ExistingIDs)
+	second := cloneStrings(ctx.ExistingIDs)
 	if len(first) > 0 {
 		first[0] = "caller-mutated"
 	}
